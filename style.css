@@ -1,6 +1,8 @@
 /* VARIABLES */
 
 @import url('https://fonts.googleapis.com/css2?family=Rubik+Spray+Paint&family=Silkscreen:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Rock+3D&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Mansalva&family=Palette+Mosaic&display=swap');
 
 :root {
   --merlot: #5f002e;
@@ -9,8 +11,14 @@
   --bg : #fff5fa;
   --lightning: #0077ff;
   --glow: #7bb9ffb8;
-  --accent: #b76009;
+  --accent: #d09900;
+  --boldaccent: #114f1e;
   --darkaccent: #412100;
+  --purpleeeee: #69077a;
+  --borders: var(--merlot);
+  --headings: 'Mansalva';
+  --paragraph: 'Cousine';
+  --subheadings: 'Cousine'; /* previously Rubik Mono One */
 }
 
 /* STYLES */
@@ -23,8 +31,16 @@
 html, body {
     margin: 0px;
     padding: 0px;
-    font-family: "Cousine";
+    font-family: var(--paragraph);
+}
+
+html {
     background-color: var(--bg);
+    background-image:
+        radial-gradient(color-mix(in srgb, var(--merlot) 15%, transparent) 1.5px, transparent 1.5px),
+        radial-gradient(color-mix(in srgb, var(--merlot) 15%, transparent) 1.5px, transparent 1.5px);
+    background-size: 48px 48px;
+    background-position: 0 0, 24px 24px;
 }
 
 ::-webkit-scrollbar {
@@ -56,13 +72,13 @@ p {
 
 h1 {
     text-align: left;
-    font-family: 'Rubik Spray Paint';
+    font-family: var(--headings);
     padding: 30px;
     vertical-align: middle;
 }
 
 h2 {
-    font-family: "Rubik Mono One";
+    font-family: var(--subheadings);
     animation-name: quickfade;
     animation-duration: 2s;
     animation-iteration-count: 1;
@@ -70,15 +86,16 @@ h2 {
 }
 
 section {
-    height: 85vh;
-    padding: 0 clamp(6rem, 14vw, 22rem);
+    min-height: 85vh;
+    padding: 0 clamp(2rem, 8vw, 10rem);
     display: grid;
     align-content: left;
     
     h2 {
         font-size: clamp(3rem, 5vw, 9rem);
         padding: 0;
-        font-family: 'Rubik Spray Paint';
+        margin: 0;
+        font-family: var(--headings);
         color: var(--accent);
     }
 
@@ -101,37 +118,21 @@ section {
     }
 
     &:nth-of-type(1) {
-        height: 94vh;
-        border-bottom: 1px solid var(--merlot);
+        min-height: 91vh;
     }
     &:nth-of-type(3) {
-        background-color: var(--merlot);
-        color: var(--bg);
         h2 {
-            color: var(--bg);
-        }
-        p {
-            color: var(--bg);
+            color: var(--boldaccent);
         }
     }
     &:nth-of-type(5) {
-        background-color: var(--merlot);
-        color: var(--bg);
         h2 {
-            color: var(--bg);
-        }
-        p {
-            color: var(--bg);
+            color: var(--purpleeeee);
         }
     }
     &:nth-of-type(7) {
-        background-color: var(--merlot);
-        color: var(--bg);
         h2 {
-            color: var(--bg);
-        }
-        p {
-            color: var(--bg);
+            color: var(--accent);
         }
     }
 }
@@ -230,12 +231,6 @@ section.hero.socials-hero {
     text-align: center;
 }
 
-.socials-hero .headshot {
-    height: 90%;
-    max-height: 100%;
-    margin-top: 2%;
-}
-
 .social-links {
     flex: none;
     display: flex;
@@ -255,12 +250,21 @@ section.hero.socials-hero {
     width: clamp(44px, 13vw, 70px);
 }
 
-.headshot {
-    height: 85%;
-    max-width: 40%;
+.hero-main .headshot,
+.hero-main iframe,
+.hero-main .image {
+    flex: none;
+    width: min(32vw, 55vh);   /* smaller of 32% of the screen width or 55% of its height */
+    height: auto;             /* comes from aspect-ratio */
+    aspect-ratio: 1;
     object-fit: cover;
-    border: 2px solid var(--merlot);
+    border: 2px solid var(--borders);
     border-radius: 12px;
+}
+
+/* socials has links underneath, so keep its photo smaller */
+.socials-hero .hero-main .headshot {
+    width: min(28vw, 45vh);
 }
 
 /* DOWN-POINTING TRIANGLE ON SECTION BORDERS */
@@ -279,20 +283,6 @@ section.has-arrow::after {
     background: var(--merlot);
     clip-path: polygon(0 0, 100% 0, 50% 100%);
     z-index: 2;
-}
-
-/* sections that sit directly above a dark section */
-section:nth-of-type(2).has-arrow::after,
-section:nth-of-type(4).has-arrow::after,
-section:nth-of-type(6).has-arrow::after {
-    background: var(--merlot);   /* hangs into the dark section, so use the light color */
-    background: var(--bg);
-}
-
-/* dark sections above a light section */
-section:nth-of-type(3).has-arrow::after,
-section:nth-of-type(5).has-arrow::after,
-section:nth-of-type(7).has-arrow::after {
     background: var(--merlot);
 }
 
@@ -307,7 +297,7 @@ section:nth-of-type(7).has-arrow::after {
     margin-left: auto;
     margin-right: auto;
     width: 25vw;
-    border: var(--merlot) solid 3px;
+    border: var(--borders) solid 3px;
     border-collapse: collapse;
 }
 
@@ -354,7 +344,7 @@ section:nth-of-type(7).has-arrow::after {
     width: 100%;
     height: 100%;
     backface-visibility: hidden;
-    border: 2px solid var(--merlot);
+    border: 2px solid var(--borders);
     border-radius: 12px;
     overflow: hidden;
     background-color: var(--bg);
@@ -384,7 +374,7 @@ section:nth-of-type(7).has-arrow::after {
 }
 
 h4 {
-    font-family: 'Rubik Mono One';
+    font-family: var(--subheadings);
     font-size: larger;
 }
 
@@ -394,7 +384,7 @@ nav {
 
 nav ul {
     background-color: var(--merlot);
-    font-size: 20px;
+    font-size: clamp(1rem,4vh,10rem);
 }
 
 ul {
@@ -416,7 +406,7 @@ ul li a {
 }
 
 nav a {
-    font-family: "Rubik Mono One";
+    font-family: var(--subheadings);
     text-decoration: none;
     background-color: inherit;
     color: var(--bg);
@@ -430,7 +420,7 @@ nav a:hover {
     margin-left: 10%;
     border-style: solid;
     border-width: 0px;
-    border-color: var(--merlot);
+    border-color: var(--borders);
     
 }
 
@@ -444,7 +434,7 @@ nav a:hover {
 
 th {
     font-size: large;
-    font-family: "Rubik Mono One";
+    font-family: var(--subheadings);
     padding-right: 20px;
 }
 
@@ -467,7 +457,7 @@ th {
     margin: 10px;
     background-color: royalblue;
     color: white;
-    font-family: "Cousine";
+    font-family: var(--paragraph);
     cursor: auto;
 }
 
@@ -518,8 +508,9 @@ footer {
     padding: 40px;
     padding-bottom: 30px;
     font-size: 15px;
-    font-family: "Cousine";
+    font-family: var(--paragraph);
     color: var(--bg);
+    z-index: 2;
 }
 
 footer div {
@@ -631,7 +622,7 @@ footer a {
 
 #typetext {
     font-weight: bold;
-    font-family: 'Rubik Mono One';
+    font-family: var(--subheadings);
 }
 
 #cursor {
@@ -662,21 +653,10 @@ footer a {
 }
 
 iframe {
-    border: solid var(--merlot) 2px;
-    width: 90vw;
-    height: 90vh;
-    position: relative;
-    top: -60px;
-    left:-40%;
-}
-
-.iframewrapper {
-    text-align: center;
-    margin: 10px;
-    width: 50%;
-    height: 85vh;
-    overflow: hidden;
-    justify-self: center;
+    border: solid var(--borders) 2px;
+    position: static;
+    top: auto;
+    left: auto;
 }
 
 .essay {
@@ -720,6 +700,18 @@ iframe {
     -webkit-user-select: none; /* Safari */
     -ms-user-select: none; /* IE 10 and IE 11 */
     user-select: none; /* Standard syntax */
+}
+
+.bg-floater {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: auto;              /* width comes from JS; height follows the image's proportions */
+    pointer-events: none;
+    user-select: none;
+    will-change: transform;
+    opacity: 1;
+    z-index: 0;
 }
 
 /*
@@ -816,6 +808,18 @@ CUSTOM FONTS
   font-style: normal;
 }
 
+.palette-mosaic-regular {
+  font-family: "Palette Mosaic", system-ui;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.mansalva-regular {
+  font-family: "Mansalva", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
 /* MEDIA */
 /* stack on narrow screens */
 @media (max-width: 800px) {
@@ -828,7 +832,7 @@ CUSTOM FONTS
         flex-direction: column-reverse;   /* image on top, text below */
         justify-content: center;
         gap: 0.75rem;
-        padding: 0 1rem;
+        padding: 0 2rem;
     }
 
     /* image fills whatever height is left, as a square */
