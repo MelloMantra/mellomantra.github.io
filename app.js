@@ -79,6 +79,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // background floater (PNG)
+
+    const floatersEnabled = document.body.classList.contains("floaters");
+
     const numFloaters = 8;
     const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
     const floaterSrc = (color, shape, n) => encodeURI(`assets/${color} ${shape} ${n}.png`);
@@ -94,79 +97,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     document.body.style.position = "relative";   // makes the layer match the body's height
     document.body.prepend(floaterLayer);
-
-    function createFloater() {
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-        const color = pick(colors);
-        const shape = pick(shapes);
-
-        // preload both frames so swapping is instant
-        const frames = [1, 2].map(n => {
-            const img = new Image();
-            img.src = floaterSrc(color, shape, n);
-            return img;
-        });
-
-        const el = document.createElement("img");
-        el.className = "bg-floater";
-        el.alt = "";
-        el.draggable = false;
-        el.style.width = 400 + "px";
-
-        // listener first, then src, and only once
-        el.addEventListener("load", start, { once: true });
-        el.src = frames[0].src;
-        floaterLayer.appendChild(el);
-
-        function start() {
-            const w = el.offsetWidth;
-            const h = el.offsetHeight;
-
-            let x = Math.random() * Math.max(floaterLayer.clientWidth - w, 0);
-            let y = Math.random() * Math.max(floaterLayer.clientHeight - h + 500, 0);
-
-            const speed = 0 //1 + Math.random() * 5;      //stop moving
-            const angle = Math.random() * Math.PI * 2;
-            let vx = Math.cos(angle) * speed;
-            let vy = Math.sin(angle) * speed;
-
-            const spin = 0 //(Math.random()-0.5)*5;         stop spinning
-            let rot = Math.random()*360;
-            let frameIdx = 0;
-            let frameTimer = 0;
-            let fps = pick([0.5,0.75,1]);
-            let last = performance.now();
-
-            function tick(now) {
-                const dt = Math.min((now - last) / 1000, 0.05);
-                last = now;
-
-                x += vx * dt;
-                y += vy * dt;
-                rot += spin * dt;
-
-                const maxX = Math.max(floaterLayer.clientWidth - w, 0);
-                const maxY = Math.max(floaterLayer.clientHeight - h, 0);
-                if (x <= 0 || x >= maxX) { vx *= -1; x = Math.min(Math.max(x, 0), maxX); }
-                if (y <= 0 || y >= maxY) { vy *= -1; y = Math.min(Math.max(y, 0), maxY); }
-
-                el.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${rot}deg)`;
-
-                // swap frames on a timer, not every tick
-                frameTimer += dt * 1000;
-                if (frameTimer >= fps*3000) {
-                    frameTimer = 0;
-                    frameIdx = 1 - frameIdx;
-                    el.src = frames[frameIdx].src;
-                }
-
-                requestAnimationFrame(tick);
-            }
-
-            requestAnimationFrame(tick);
-        }
-    }
 
     function createDoodles(doodles) {
         // each entry: [x%, y%, rotationDeg, widthVw]
@@ -188,27 +118,28 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // ACTUAL DOODLE POSITION
     window.addEventListener("load", () => {
+        if (!floatersEnabled) return;
         createDoodles([
-            [68, 1, 0, 26, "star", "merlot"],     // top
-            [44, 10.5, -15, 16, "star", "merlot"],     // top2
-            [68, 1, 0, 25, "star", "yellow"],     // top3
-            [44, 10.5, -15, 15, "star", "yellow"],     // top4
-            [0, 23.3, 0, 25, "swirl", "merlot"],     // about
-            [86, 37, 0, 10, "twinkle", "purple"],    // music
-            [55, 28, 0, 10, "twinkle", "purple"],     // music 2
-            [86.5, 37.5, -2, 8, "twinkle", "green"],    // music 3
-            [55.5, 28.5, 2, 8, "twinkle", "green"],     // music 4
-            [80, 44, 95, 10, "swirl", "yellow"],     // poetry
-            [80, 44, 100, 9, "swirl", "merlot"],     // poetry
-            [34, 51, 80, 10, "star", "merlot"],     // poetry
-            [34, 51, 75, 9, "star", "yellow"],     // poetry
-            [4, 42, 5, 10, "swirl", "yellow"],     // poetry
-            [4, 42, 10, 9, "swirl", "merlot"],     // poetry
-            [6, 56, 0, 9, "twinkle", "purple"],    // eng
-            [3, 58, 0, 6.5, "twinkle", "purple"],     // eng 2
-            [80, 68, 90, 11, "swirl", "yellow"],     // cooking 2
-            [80, 68, 95, 10, "swirl", "green"],     // cooking 3
-            [81, 68, 103, 8, "swirl", "merlot"],     // cooking 4
+            [68, 1, 0, 26, "Star", "Merlot"],     // top
+            [44, 10.5, -15, 16, "Star", "Merlot"],     // top2
+            [68, 1, 0, 25, "Star", "Yellow"],     // top3
+            [44, 10.5, -15, 15, "Star", "Yellow"],     // top4
+            [0, 23.3, 0, 25, "Swirl", "Merlot"],     // about
+            [86, 37, 0, 10, "Twinkle", "Purple"],    // music
+            [55, 28, 0, 10, "Twinkle", "Purple"],     // music 2
+            [86.5, 37.5, -2, 8, "Twinkle", "Green"],    // music 3
+            [55.5, 28.5, 2, 8, "Twinkle", "Green"],     // music 4
+            [80, 44, 95, 10, "Swirl", "Yellow"],     // poetry
+            [80, 44, 100, 9, "Swirl", "Merlot"],     // poetry
+            [34, 51, 80, 10, "Star", "Merlot"],     // poetry
+            [34, 51, 75, 9, "Star", "Yellow"],     // poetry
+            [4, 42, 5, 10, "Swirl", "Yellow"],     // poetry
+            [4, 42, 10, 9, "Swirl", "Merlot"],     // poetry
+            [6, 56, 0, 9, "Twinkle", "Purple"],    // eng
+            [3, 58, 0, 6.5, "Twinkle", "Purple"],     // eng 2
+            [80, 68, 90, 11, "Swirl", "Yellow"],     // cooking 2
+            [80, 68, 95, 10, "Swirl", "Green"],     // cooking 3
+            [81, 68, 103, 8, "Swirl", "Merlot"],     // cooking 4
         ]);
     });
 
@@ -257,7 +188,7 @@ document.addEventListener("DOMContentLoaded", () => {
         while (true) {
             typetext.innerHTML = "";
             typetext.style.backgroundColor = 'inherit';
-            typetext.style.color = 'var(--merlot)';
+            typetext.style.color = 'var(--Merlot)';
             cursor.style.display = 'inline-block';
             await sleep(1000);
             let word = words[wordIndex];
@@ -272,7 +203,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 wordIndex++;
             }
             await sleep(1500);
-            typetext.style.backgroundColor = 'var(--merlot)';
+            typetext.style.backgroundColor = 'var(--Merlot)';
             typetext.style.color = 'var(--bg)';
             cursor.style.display = 'none';
             await sleep(400);
@@ -356,7 +287,7 @@ document.addEventListener("DOMContentLoaded", () => {
             var trend = Math.round(((item.scores[item.scores.length-1]-item.scores[item.scores.length-2]) + Number.EPSILON) * 100) / 100;
             let trendcell = row.insertCell(2);
             if (trend>0 && Math.abs(trend)>=2.5) {
-                var color = "green";
+                var color = "Green";
                 var icon = "▲";
                 trend = "+"+trend;
                 trendcell.style.backgroundColor = "rgba(85, 204, 61, 0.5)";
