@@ -188,7 +188,7 @@ document.addEventListener("DOMContentLoaded", () => {
         while (true) {
             typetext.innerHTML = "";
             typetext.style.backgroundColor = 'inherit';
-            typetext.style.color = 'var(--Merlot)';
+            typetext.style.color = 'var(--merlot)';
             cursor.style.display = 'inline-block';
             await sleep(1000);
             let word = words[wordIndex];
@@ -203,10 +203,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 wordIndex++;
             }
             await sleep(1500);
-            typetext.style.backgroundColor = 'var(--Merlot)';
+            typetext.style.backgroundColor = 'var(--merlot)';
             typetext.style.color = 'var(--bg)';
             cursor.style.display = 'none';
-            await sleep(400);
+            await sleep(250);
         }
     }
 
