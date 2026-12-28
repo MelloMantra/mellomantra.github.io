@@ -12,7 +12,8 @@
   --lightning: #0077ff;
   --glow: #7bb9ffb8;
   --accent: #d09900;
-  --boldaccent: #114f1e;
+  --green: #114f1e;
+  --darkgreen: #083011;
   --darkaccent: #412100;
   --purpleeeee: #69077a;
   --borders: var(--merlot);
@@ -122,7 +123,7 @@ section {
     }
     &:nth-of-type(3) {
         h2 {
-            color: var(--boldaccent);
+            color: var(--green);
         }
     }
     &:nth-of-type(5) {
@@ -383,7 +384,7 @@ nav {
 }
 
 nav ul {
-    background-color: var(--merlot);
+    background-color: var(--green);
     font-size: clamp(1rem,4vh,10rem);
 }
 
@@ -413,7 +414,7 @@ nav a {
 }
 
 nav a:hover, .current {
-    background-color: var(--cherry);
+    background-color: var(--darkgreen);
 }
 
 #performances {
