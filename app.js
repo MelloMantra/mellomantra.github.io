@@ -1,15 +1,15 @@
 document.addEventListener("DOMContentLoaded", () => {
-    var coords = {x: 0, y: 0};
-    var mouseMagnifier = 1;
-    var fadingOut = false;
+    //var coords = {x: 0, y: 0};
+    //var mouseMagnifier = 1;
+    //var fadingOut = false;
     let hintTimer = null;
     let scrollarrow = document.getElementById("scrollIndicator");
-    let blobs = document.querySelectorAll(".blob");
-    let mouse = document.querySelector(".mouse");
+    //let blobs = document.querySelectorAll(".blob");
+    //let mouse = document.querySelector(".mouse");
     let topButton = document.getElementById("bttButton");
     let topText = document.getElementById("topText");
     let typetext = document.getElementById("typetext");
-    let cursor = document.getElementById('cursor');
+    //let cursor = document.getElementById('cursor');
     let chart = document.getElementById('tbody');
     let betwiz = document.getElementById("betwizard");
     let actiondropdown = document.querySelector(".dropdown");
@@ -219,6 +219,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // mouse followers
+    /*
     blobs.forEach(function(blob) {
         blob.x = 0;
         blob.y = 0;
@@ -326,7 +327,7 @@ document.addEventListener("DOMContentLoaded", () => {
         popDrop(names, namesdropdown);
         popDrop(["Over", "Under"], actiondropdown);
     }
-
+    */
 
 
     // set navbar height
